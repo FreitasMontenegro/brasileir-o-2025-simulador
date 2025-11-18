@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador do Brasileirão 2025</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="Brasileirão apenas logo.png">
+</head>
+<body>
+
+  <!-- Botão de informações -->
+<button id="botaoInfo" onclick="mostrarInfo()">
+  i
+</button>
+
+<!-- Div com informações -->
+<div id="infoPopup" class="info-popup" style="display: none;">
+  <button class="btn-fechar" onclick="fecharDiv('infoPopup')">X</button>
+  <h2>Simulador do Brasileirão Série A 2025</h2>
+  <p><strong>Referências:</strong> W3Schools, Gemini AI, TransferMARKT, Sofascore, Professor Kisley Marques.</p>
+  <p><strong>Atualização:</strong> Dados e informações atualizados em 27/05/2025.</p>
+  <p><strong>Versão de software:</strong> 28/05/2025</p>
+</div>
+
+
+  
+
+    <div class="cima">Simulador do Brasileirão Série A - 2025</div>
+
+    <div class="escolhaDivisao" style="display: none;">
+        Seja bem-vindo(a)! <br>Escolha a divisão: <br>
+        <select id="divisaoSelect">
+            <option value="">-- Selecione --</option>
+            <option value="A">Série A</option>
+            <option value="B">Série B (disponível em breve)</option>
+        </select>
+    </div>
+
+    
+
+
+ <div class="pop-upEstatisticas" id="tabelaForcas" style="display: none;">
+    <button class="btn-fechar" onclick="fecharDiv('tabelaForcas')">X</button>
+
+  <h2>Times por força</h2>
+  <h5>Clubes mais bem posicionados com base em média de overall.</h5>
+  <table class="tabela-classificacao">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Clube</th>
+        <th>Defesa</th>
+        <th>Meio-campo</th>
+        <th>Ataque</th>
+        <th><b>Total</b></th>
+      </tr>
+    </thead>
+    <tbody id="corpoForcaTimes"></tbody>
+  </table>
+</div>
+
+
+    <div class="escolhaDivisao" style="background-color: #1D3573; color: chocolate;">
+      <div class="container-quadrados-topo" id="times"  style=" display: grid; grid-template-columns: repeat(20, 1fr); gap: 10px; width: max-content; margin: 0 auto; ">  
+    <div class="quadradom" id="atmg" onclick="mostrarTrofeu('trofatmg')"><img src="Atlético-MG sem estrela.png" alt="Atlético-MG"></div>
+    <div class="quadradom" id="bahi" onclick="mostrarTime('titbahi')"><img src="Bahia.png" alt="Bahia"></div>
+    <div class="quadradom" id="bota" onclick="mostrarTime('titbota')"><img src="Botafogo.png" alt="Botafogo"></div>
+    <div class="quadradom" id="cear" onclick="mostrarTime('titcear')"><img src="Ceará.png" alt="Ceará"></div>
+    <div class="quadradom" id="crns" onclick="mostrarTime('titcrns')"><img src="Corinthians.png" alt="Corinthians"></div>
+
+    <div class="quadradom" id="cruz" onclick="mostrarTime('titcruz')"><img src="Cruzeiro.png" alt=""></div>
+    <div class="quadradom" id="flam" onclick="mostrarTime('titflam')"><img src="Flamengo.png" alt=""></div>
+    <div class="quadradom" id="flum" onclick="mostrarTime('titflum')"><img src="Fluminense.png" alt=""></div>
+    <div class="quadradom" id="fort" onclick="mostrarTime('titfort')"><img src="Fortaleza.png" alt=""></div>
+    <div class="quadradom" id="grem" onclick="mostrarTime('titgrem')"><img src="Grêmio.png" alt=""></div>
+
+    <div class="quadradom" id="inte" onclick="mostrarTime('titinte')"><img src="Internacional.png" alt=""></div>
+    <div class="quadradom" id="juve" onclick="mostrarTime('titjuve')"><img src="Juventude sem estrelas.png" alt=""></div>
+    <div class="quadradom" id="mira" onclick="mostrarTime('titmira')"><img src="Mirassol.png" alt=""></div>
+    <div class="quadradom" id="palm" onclick="mostrarTime('titpalm')"><img src="Palmeiras.png" alt=""></div>
+    <div class="quadradom" id="rbbr" onclick="mostrarTime('titrbbr')"><img src="Red Bull Bragantino.png" alt=""></div>
+
+    <div class="quadradom" id="sant" onclick="mostrarTime('titsant')"><img src="Santos.png" alt=""></div>
+    <div class="quadradom" id="spor" onclick="mostrarTime('titspor')"><img src="Sport.png" alt=""></div>
+    <div class="quadradom" id="spfc" onclick="mostrarTime('titspfc')"><img src="São Paulo.png" alt=""></div>
+    <div class="quadradom" id="vasc" onclick="mostrarTime('titvasc')"><img src="Vasco da Gama.png" alt=""></div>
+    <div class="quadradom" id="vito" onclick="mostrarTime('titvito')"><img src="Vitória.png" alt=""></div>
+</div>
+    </div>
+    <div class="miolo">
+        <div class="action">
+            <!-- Título da divisão será inserido via JS -->
+            <div id="tituloDivisao" style="position: absolute; top: 15px; width: 100%; text-align: center; font-weight: bold;"></div>
+
+            <!-- Botões -->
+            <button class="botao-grande" id="btnPersonalizar"  onclick="mostrarTime('divA')">
+                <div class="titulo">Personalizar</div>
+                <div class="descricao">Personalize elenco e atributos do seu time!<br> </div>
+            </button>
+
+            <button class="botao-grande" id="btnSimular" type="button">
+                <div class="titulo">Simular</div>
+                <div class="descricao">Simule a temporada de 2025!<br> </div>
+            </button>
+
+          <button class="botao-grande" id="btnForca" onclick="mostrarTabelaForca()">
+            <div class="titulo">Ranking dos Times</div>
+            <div class="descricao">Analise a média de overall dos times após as suas edições!</div>
+          </button>
+
+        </div>
+
+
+
+</div>
+
+
+<div class="menup" id="divA" style="display: none; left: 30%; top: -87%; border-color: goldenrod;">
+  <button class="btn-fechar" onclick="fecharDiv('divA')">X</button>
+
+  <div class="texto-maior">Série A - Primeira divisão</div>
+  <div class="texto-menor">Escolha seu time para personalizar!</div>
+  <div style="height: 30px;"></div>
+<div class="container-quadrados" id="times"  style=" display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: max-content; margin: 0 auto;">  
+    <div class="quadrado" id="atmg" onclick="mostrarTime('titatmg')"><img src="Atlético-MG sem estrela.png" alt="Atlético-MG"></div>
+    <div class="quadrado" id="bahi" onclick="mostrarTime('titbahi')"><img src="Bahia.png" alt="Bahia"></div>
+    <div class="quadrado" id="bota" onclick="mostrarTime('titbota')"><img src="Botafogo.png" alt="Botafogo"></div>
+    <div class="quadrado" id="cear" onclick="mostrarTime('titcear')"><img src="Ceará.png" alt="Ceará"></div>
+    <div class="quadrado" id="crns" onclick="mostrarTime('titcrns')"><img src="Corinthians.png" alt="Corinthians"></div>
+
+    <div class="quadrado" id="cruz" onclick="mostrarTime('titcruz')"><img src="Cruzeiro.png" alt=""></div>
+    <div class="quadrado" id="flam" onclick="mostrarTime('titflam')"><img src="Flamengo.png" alt=""></div>
+    <div class="quadrado" id="flum" onclick="mostrarTime('titflum')"><img src="Fluminense.png" alt=""></div>
+    <div class="quadrado" id="fort" onclick="mostrarTime('titfort')"><img src="Fortaleza.png" alt=""></div>
+    <div class="quadrado" id="grem" onclick="mostrarTime('titgrem')"><img src="Grêmio.png" alt=""></div>
+
+    <div class="quadrado" id="inte" onclick="mostrarTime('titinte')"><img src="Internacional.png" alt=""></div>
+    <div class="quadrado" id="juve" onclick="mostrarTime('titjuve')"><img src="Juventude sem estrelas.png" alt=""></div>
+    <div class="quadrado" id="mira" onclick="mostrarTime('titmira')"><img src="Mirassol.png" alt=""></div>
+    <div class="quadrado" id="palm" onclick="mostrarTime('titpalm')"><img src="Palmeiras.png" alt=""></div>
+    <div class="quadrado" id="rbbr" onclick="mostrarTime('titrbbr')"><img src="Red Bull Bragantino.png" alt=""></div>
+
+    <div class="quadrado" id="sant" onclick="mostrarTime('titsant')"><img src="Santos.png" alt=""></div>
+    <div class="quadrado" id="spor" onclick="mostrarTime('titspor')"><img src="Sport.png" alt=""></div>
+    <div class="quadrado" id="spfc" onclick="mostrarTime('titspfc')"><img src="São Paulo.png" alt=""></div>
+    <div class="quadrado" id="vasc" onclick="mostrarTime('titvasc')"><img src="Vasco da Gama.png" alt=""></div>
+    <div class="quadrado" id="vito" onclick="mostrarTime('titvito')"><img src="Vitória.png" alt=""></div>
+</div>
+
+</div>
+
+ <!-- ATLÉTICO MG -->
+<div class="divTitulares divTrofeus" id="trofatmg" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 1px solid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- Topo: logo, nome e botão fechar -->
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <img id="logoTrof" src="Atlético-MG sem estrela.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+      <h2 id="nomeClubeTrof" style="margin: 0;">Clube Atlético Mineiro (MG)</h2>
+    </div>
+    <button class="btn-fechar" onclick="fecharDiv('trofatmg')">X</button>
+  </div>
+
+  <!-- Lista de troféus -->
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+
+    <!-- Template de troféu -->
+    <div class="trofeu" style="display: none;" id="mundial">
+      <img src="mundial.png" alt="Mundial" style="width: 10px; vertical-align: middle;" />
+      <span><strong>Mundial:</strong> <span class="qtd">0</span> títulos — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: block;" id="libertadores">
+      <img src="libertadores.png" alt="Libertadores" style="width: 10px; vertical-align: middle;" />
+      <span><strong>Copa Libertadores</strong> <span class="qtd">1x</span> — <span class="anos">2013</span></span>
+    </div>
+
+    <div class="trofeu" style="display: block;" id="recopa">
+      <img src="recopa.png" alt="Recopa" style="width: 10px;" />
+      <span><strong>Recopa Sul-Americana</strong> <span class="qtd">1x</span> — <span class="anos">2014</span></span>
+    </div>
+
+    <div class="trofeu" style="display: block;" id="conmebol">
+      <img src="conmebol.png" alt="CONMEBOL" style="width: 10px;" />
+      <span><strong>Copa CONMEBOL</strong> <span class="qtd">2x</span> — <span class="anos">1992, 1997</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="sula">
+      <img src="sulamericana.png" alt="Sul-Americana" style="width: 24px;" />
+      <span><strong>Copa Sul Americana:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="seriea">
+      <img src="seriea.png" alt="Série A" style="width: 24px;" />
+      <span><strong>Campeonato Brasileiro Série A:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="copabrasil">
+      <img src="copadobrasil.png" alt="Copa do Brasil" style="width: 24px;" />
+      <span><strong>Copa do Brasil:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="riosp">
+      <img src="riosp.png" alt="Rio-SP" style="width: 24px;" />
+      <span><strong>Torneio Rio São Paulo:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="nordeste">
+      <img src="nordeste.png" alt="Copa do Nordeste" style="width: 24px;" />
+      <span><strong>Copa do Nordeste:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="verde">
+      <img src="copaverde.png" alt="Copa Verde" style="width: 24px;" />
+      <span><strong>Copa Verde:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="supercopa">
+      <img src="supercopa.png" alt="Supercopa" style="width: 24px;" />
+      <span><strong>Supercopa do Brasil:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="serieb">
+      <img src="serieb.png" alt="Série B" style="width: 24px;" />
+      <span><strong>Campeonato Brasileiro Série B:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="seriec">
+      <img src="seriec.png" alt="Série C" style="width: 24px;" />
+      <span><strong>Campeonato Brasileiro Série C:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="seried">
+      <img src="seried.png" alt="Série D" style="width: 24px;" />
+      <span><strong>Campeonato Brasileiro Série D:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+    <div class="trofeu" style="display: none;" id="estaduais">
+      <img src="estaduais.png" alt="Estaduais" style="width: 24px;" />
+      <span><strong>Estaduais:</strong> <span class="qtd">0</span> — <span class="anos">-</span></span>
+    </div>
+
+  </div>
+</div>
+  <!-- FIM DOS TROFÉUS -->
+
+
+<!-- BAHIA -->
+<div class="divTitulares" id="titbahi" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Bahia.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Esporte Clube Bahia (BA)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Marcos Felipe" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gilberto"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Santiago Arias" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gabriel Xavier"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Kanu"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Cauly"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Rodrigo Nestor"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Everton Ribeiro"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Erick Pulga"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Kayky"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Willian José"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- ATLÉTICO MINEIRO -->
+<div class="divTitulares" id="titatmg"  style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;"">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Atlético-MG sem estrela.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Clube Atlético Mineiro (MG)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Everson"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Guilherme Arana"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Caio Paulista"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lyanco"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Igor Rabello"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Fausto Vera"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gabriel Menino"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gustavo Scarpa"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="89" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Dudu"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Rony"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Hulk"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="91" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- BOTAFOGO -->
+<div class="divTitulares" id="titbota"   style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Botafogo.png" alt="Logo do clube" style="width: 48px; height: 50px;" />
+    <h2 style="margin: 0;">Botafogo Futebol e Regatas (RJ)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="John Victor"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Alex Telles"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Cuiabano"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Bastos"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Alexander Barboza"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Marlon Freitas"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gregore"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Jefferson Savarino"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Artur"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Jeffinho"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Igor Jesus"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- CEARÁ -->
+<div class="divTitulares" id="titcear"  style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Ceará.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Ceará Sporting Club (CE)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Fernando Miguel"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Matheus Bahia"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Fabiano"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="78" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Marllon"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Willian Machado"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Richardson"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lucas Mugni"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Rômulo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Galeano"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Pedro Henrique"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Pedro Raul"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- CORINTHIANS -->
+<div class="divTitulares" id="titcrns"   style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Corinthians.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Sport Club Corinthians Paulista (SP)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Hugo Souza"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Matheus Bidu"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Diego Palacios"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Félix Torres"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="André Ramalho"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Raniele"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Carrillo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Rodrigo Garro"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Talles Magno"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Memphis Depay"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="89" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Yuri Alberto"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="91" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- CRUZEIRO -->
+<div class="divTitulares" id="titcruz" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Cruzeiro.png" alt="Logo do clube" style="width: 50px; height: 50px;" />
+    <h2 style="margin: 0;">Cruzeiro Esporte Clube (MG)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Cássio"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Fagner"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="William"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Fabrício Bruno"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="João Marcelo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Walace"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Matheus Henrique"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Matheus Pereira"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Kaio Jorge"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Marquinhos"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gabigol"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- FLAMENGO -->
+<div class="divTitulares" id="titflam"  style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Flamengo.png" alt="Logo do clube" style="width: 44px; height: 50px;" />
+    <h2 style="margin: 0;">Clube de Regatas do Flamengo (RJ)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Agustín Rossi"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Ayrton Lucas"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Wesley"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="89" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Danilo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Léo Ortiz"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="89" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gerson"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Nicolas de la Cruz"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="89" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Giorgian de Arrascaeta"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="91" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Bruno Henrique"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gonzalo Plata"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Pedro"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="93" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- FLUMINENSE -->
+<div class="divTitulares" id="titflum"  style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Fluminense.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Fluminense Football Club (RJ)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Fábio"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Samuel Xavier"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gabriel Fuentes"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Thiago Silva"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Ignácio"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Martinelli"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Hércules"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Ganso"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Canobbio"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Jhon Arias"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="89" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Germán Cano"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="89" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- FORTALEZA -->
+<div class="divTitulares" id="titfort" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Fortaleza.png" alt="Logo do clube" style="width: 42px; height: 50px;" />
+    <h2 style="margin: 0;">Fortaleza Esporte Clube (CE)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="João Ricardo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Felipe Jonatan"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Mancuso"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="David Luiz"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gastón Ávila"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Zé Welison"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Tomás Pochettino"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Emmanuel Martínez"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Moisés"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Breno Lopes"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Juan M. Lucero"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- GRÊMIO -->
+<div class="divTitulares" id="titgrem"  style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Grêmio.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Grêmio Foot-Ball Porto Alegrense (RS)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Tiago Volpi"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Luan Cândido"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Marlon"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gustavo Martins"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Rodrigo Ely"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="78" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Mathías Vilassanti"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Edenilson"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="78" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Cristaldo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Alexander Aravena"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Cristian Pavón"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Martin Braithwaite"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- INTERNACIONAL -->
+<div class="divTitulares" id="titinte" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Internacional.png" alt="Logo do clube" style="width: 50px; height: 50px;" />
+    <h2 style="margin: 0;">Sporting Club Internacional (RS)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Sergio Rochet"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Alexander Bernabei"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Nathan"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Vitão"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Kaique Rocha"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Thiago Maia"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Bruno Henrique"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Alan Patrick"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Wesley"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Bruno Tabata"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Rafael Borré"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- JUVENTUDE -->
+<div class="divTitulares" id="titjuve" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Juventude sem estrelas.png" alt="Logo do clube" style="width: 50px; height: 50px;" />
+    <h2 style="margin: 0;">Esporte Clube Juventude (RS)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gustavo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="78" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Alan Ruschel"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Ewerthon"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Natã"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Wilker Ángel"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Caíque Gonçalves"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Mandaca"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Nenê"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Emerson Batalla"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Maurício Garcez"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gabriel Taliari"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- MIRASSOL -->
+<div class="divTitulares" id="titmira" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Mirassol.png" alt="Logo do clube" style="width: 50px; height: 50px;" />
+    <h2 style="margin: 0;">Mirassol Futebol Clube (SP)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Sidnei"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lucas Ramon"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Reinaldo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Luiz Otávio"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="João Victor"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="78" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Roni"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Yago Felipe"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Chico Kim"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Clayson"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Negueba"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Matheus Davó"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- PALMEIRAS -->
+<div class="divTitulares" id="titpalm" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Palmeiras.png" alt="Logo do clube" style="width: 50px; height: 50px;" />
+    <h2 style="margin: 0;">Sociedade Esportiva Palmeiras (SP)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Weverton"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Joaquín Piquerez"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Agustín Giay"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Murilo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gustavo Gómez"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Aníbal Moreno"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Richard Ríos"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Raphael Veiga"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Paulinho"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Estêvão"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Vitor Roque"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- BRAGANTINO -->
+<div class="divTitulares" id="titrbbr"  style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Red Bull Bragantino.png" alt="Logo do clube" style="width: 65px; height: 50px;" />
+    <h2 style="margin: 0;">Red Bull Bragantino (SP)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Cleiton"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Juninho Capixaba"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Agustín Sant'Anna"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="77" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Pedro Henrique"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Guzmán Rodríguez"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Fabinho"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Eric Gabriel"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Jhon Jhon"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Henry Mosquera"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="78" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lucas Barbosa"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Thiago Borbas"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- SANTOS -->
+<div class="divTitulares" id="titsant"  style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Santos.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Santos Futebol Clube (SP)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gabriel Brazão"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Souza"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="77" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Leonardo Godoy"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Zé Ivaldo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Luan Peres"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="78" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="João Schmidt"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Zé Rafael"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Neymar Jr"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="94" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Guilherme"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Yeferson Soteldo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Tiquinho Soares"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- SPORT -->
+<div class="divTitulares" id="titspor" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Sport.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Sport Club Recife (PE)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Caíque França"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Matheus Alexandre"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Dalbert"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lucas Cunha"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="João Silva"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Christian Rivera"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Sérgio Oliveira"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Du Queiroz"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Rodrigo Atencio"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lenny Lobato"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Gonçalo Paciência"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- MAIOR DO BRASIL -->
+<div class="divTitulares" id="titspfc" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="São Paulo.png" alt="Logo do clube" style="width: 50px; height: 50px;" />
+    <h2 style="margin: 0;">São Paulo Futebol Clube (SP)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Rafael" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Wendell" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Cédric Soares" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Alan Franco" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Arboleda" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Pablo Maia" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Oscar" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="89" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Alisson" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Ferreirinha" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Lucas Moura" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" value="Jonathan Calleri" maxlength="20" style="flex: 3; padding: 5px;" /><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- VASCO -->
+<div class="divTitulares" id="titvasc" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Vasco da Gama.png" alt="Logo do clube" style="width: 45px; height: 50px;" />
+    <h2 style="margin: 0;">Clube de Regatas Vasco da Gama (RJ)</h2>
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Léo Jardim"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="90" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lucas Piton"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Paulo Henrique"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="João Victor"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="78" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lucas Freitas"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Juan Sforza"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Dimitri Payet"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="86" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Philippe Coutinho"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Nuno Moreira"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="88" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Adson"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Pablo Vegetti"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="91" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+
+<!-- VITÓRIA -->
+<div class="divTitulares" id="titvito"  style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);border: 1pxsolid #000; padding: 15px; width: 600px; background: #f9f9f9; z-index: 9999;">
+  
+  <!-- 1. Div horizontal com logo e nome do clube -->
+  <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+    <img src="Vitória.png" alt="Logo do clube" style="width: 40px; height: 50px;" />
+    <h2 style="margin: 0;">Esporte Clube Vitória (BA)</h2>
+    
+  </div>
+  
+  <!-- 2. Div dos titulares -->
+  <div style="margin-bottom: 20px;"><div style="display: flex; gap: 20px; font-weight: bold; margin-bottom: 8px;"><div style="flex: 3;">Titulares</div><div style="flex: 1;">Over</div><div style="flex: 1;">Posição</div></div>
+
+
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lucas Arcanjo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="82" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL" selected>GOL</option><option value="LAT">LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Hugo"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="80" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Claudinho"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" selected>LAT</option><option value="ZAG">ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Lucas Halter"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="84" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Bruno Uvini"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="83" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" selected>ZAG</option><option value="MEI">MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Baralhas"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Pepê"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="81" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Matheuzinho"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="79" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" selected>MEI</option><option value="PTA">PTA</option><option value="ATA">ATA</option></select>
+    </div>
+     <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Wellington Rato"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Janderson"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="85" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" selected>PTA</option><option value="ATA">ATA</option></select>
+    </div>
+    <div class="titular-row" style="display: flex; gap: 20px; margin-bottom: 6px; align-items: center;">
+      <input type="text" class="nomeJogador" placeholder="Jogador" maxlength="20" style="flex: 3; padding: 5px;" value="Renato Kayzer"/><input type="number" class="overJogador" placeholder="80" min="0" max="100" value="87" style="flex: 1; padding: 5px;" />
+      <select class="posicaoJogador" style="flex: 1; padding: 5px;"><option value="GOL">GOL</option><option value="LAT" >LAT</option><option value="ZAG" >ZAG</option><option value="MEI" >MEI</option><option value="PTA" >PTA</option><option value="ATA" selected>ATA</option></select>
+    </div>
+
+   <div style="display: flex; justify-content: space-between;">
+<button class="btnSalvar" style="padding: 8px 12px;">Salvar alterações</button>
+  </div> 
+
+</div>
+</div>
+
+  <!-- FIM DA DIV -->
+  
+  <!-- 3. Div dos botões fechar e salvar -->
+
+
+<script>
+
+
+function mostrarTime(idDiv) {
+document.getElementById(idDiv).style.display = 'block';
+  }
+
+function mostrarTrofeu(idDiv) {
+document.getElementById(idDiv).style.display = 'block';
+  }
+
+  function fecharDiv(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+// Seleciona todos os botões com a classe btnSalvar
+const botoesSalvar = document.querySelectorAll('.btnSalvar');
+
+botoesSalvar.forEach(botao => {
+  botao.addEventListener('click', () => {
+    // Aqui, ao clicar no botão, buscamos a div mais próxima com a classe divTitulares e escondemos
+    const divPrincipal = botao.closest('.divTitulares');
+    if (divPrincipal) {
+      divPrincipal.style.display = 'none';
+    }
+  });
+});
+
+
+</script>
+
+<script src="script.js"></script>
+
+
+<div id="telaSimulacao" class="tela-simulacao" style="display: none;">
+  
+  <!-- Cabeçalho que deve empurrar conteúdo pra baixo -->
+  <div class="cabecalho-simulacao" style="background-color: #122A68;">
+<button class="botao-info" onclick="mostrarForcaTimes()">i</button>
+    <div class="titulo-centro">
+      <img src="Brasileirão.png" alt="Logo" class="logo-brasileirao">
+      <span>Campeonato Brasileiro - Série A 2025</span>
+    </div>
+    <button class="botao-fechar" onclick="fecharDiv('telaSimulacao')">X</button>
+  </div>
+
+  <!-- Conteúdo principal, empurrado pra baixo -->
+  <div class="conteudo-simulacao">  
+  
+  <div class="area-classificacao">
+    <table class="tabela-classificacao">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Logo</th>
+          <th>Time</th>
+          <th><b>Pts</b></th>
+          <th>J</th>
+          <th>V</th>
+          <th>E</th>
+          <th>D</th>
+          <th>GF</th>
+          <th>GC</th>
+          <th>SG</th>
+        </tr>
+      </thead>
+      <tbody id="corpoTabela">
+        <!-- Linhas dos times serão geradas via JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <div class="painel-controle">
+<button class="botao-lateral" onclick="mostrarRanking('gols')">Artilharia</button>
+<button class="botao-lateral" onclick="mostrarRanking('assist')">Assistências</button>
+
+<div id="popRanking" class="pop-upEstatisticas">
+  <h2 id="tituloRanking">Ranking</h2>
+  <div id="listaRanking"></div>
+  <button class="close-btn" onclick="fecharDiv('popRanking')">Fechar</button>
+</div>
+
+
+    <div class="controle-rodada">
+      <button onclick="rodadaAnterior()">←</button>
+      <span id="textoRodada">Rodada 1</span>
+      <button onclick="rodadaProxima()">→</button>
+    </div>
+    <div id="jogosRodada" class="area-jogos">
+      <!-- Jogos da rodada serão gerados via JS -->
+    </div>
+    <button onclick="simularRodada()" class="botao-lateral">Simular Rodada</button>
+    <button class="botao-lateral" onclick="simularTodasRodadas()">Simular todas as Rodadas</button>
+    <div id="botoesTimeRodada" style="width: 100%; display: flex; gap: 10px;">
+<div id="areaTimeIdeal" style="width: 100%; display: flex; gap: 10px;">
+  <button id="btnTimeRodada" class="botao-lateral" onclick="mostrarTimeIdeal(false)">Time da Rodada</button>
+</div>
+
+<div id="popTimeIdeal" class="pop-upEstatisticas">
+  <h2 id="tituloTimeIdeal">Time Ideal</h2>
+  <div id="conteudoTimeIdeal"></div>
+  <button class="close-btn" onclick="fecharDiv('popTimeIdeal')">Fechar</button>
+</div>
+
+
+<div id="popTime" class="pop-upEstatisticas">
+  <h2 id="tituloTime">Time</h2>
+  <div id="listaTime"></div>
+  <button class="close-btn" onclick="fecharDiv('popTime')">Fechar</button>
+</div>
+
+</div>
+
+  </div>
+</div>
+<div id="popForcaTimes" class="pop-upEstatisticas" style="display: none;">
+  <h2>Força dos Times (Média de Overall)</h2>
+  <div id="listaForcaTimes" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;"></div>
+  <button class="close-btn" onclick="fecharDiv('popForcaTimes')">Fechar</button>
+</div>
+
+
+
+</body>
+</html>
